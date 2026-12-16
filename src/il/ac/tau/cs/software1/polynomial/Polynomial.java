@@ -6,12 +6,12 @@ package il.ac.tau.cs.software1.polynomial;
 public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
-
+	private double[] polynomial_vars;
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		polynomial_vars = new double[]{0.0};
 	}
 
 	/*
@@ -22,7 +22,11 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		polynomial_vars = new double[coefficients.length];
+		for(int i = 0; i < coefficients.length; i++)
+		{
+			polynomial_vars[i] = coefficients[i];
+		}
 	}
 
 	/*
@@ -30,8 +34,12 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		int i = polynomial_vars.length - 1;
+		while(i > 0 && polynomial_vars[i] == 0)
+		{
+			i--;
+		}
+		return i;
 	}
 
 	/*
@@ -41,8 +49,15 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		int deg = getDegree();
+		if(n > deg)
+		{
+			return 0.0;
+		}
+		else
+		{
+			return polynomial_vars[n];
+		}
 	}
 
 	/*
@@ -52,7 +67,20 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if(polynomial_vars.length > n)
+		{
+			polynomial_vars[n] = c;
+		}
+		else
+		{
+			double[] p2 = new double[n+1];
+			for(int i = 0; i < polynomial_vars.length; i++)
+			{
+				p2[i] = polynomial_vars[i];
+			}
+			p2[n] = c;
+			polynomial_vars = p2;
+		}
 	}
 
 	/*
@@ -61,8 +89,33 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+
+		int max_length = 0;
+		
+		if(polynomial_vars.length < (polynomial.getDegree() + 1))
+		{
+			max_length = polynomial.getDegree() + 1;
+		}
+		else
+		{
+			max_length = polynomial_vars.length;
+		}
+
+		double[] coef = new double[max_length];
+		for(int i = 0; i < max_length; i++)
+		{
+			if(i <= polynomial.getDegree())
+			{
+				coef[i] += polynomial.getCoefficient(i);
+			}
+			if(i < polynomial_vars.length)
+			{
+				coef[i] += polynomial_vars[i];
+			}
+		}
+
+		Polynomial output = new Polynomial(coef);
+		return output;
 	}
 
 	/*
@@ -71,16 +124,30 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		
+		double[] coef = new double[polynomial_vars.length];
+		for(int i = 0; i < coef.length; i++)
+		{
+			coef[i] = polynomial_vars[i] * a;
+		}
+
+		Polynomial output = new Polynomial(coef);
+
+		return output;
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+
+		double output = 0.0;
+		for(int i = 0; i < polynomial_vars.length; i++)
+		{
+			output += (polynomial_vars[i] * (Math.pow(x,i)));
+		}
+
+		return output;
 	}
 
 	/*
@@ -91,8 +158,23 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+
+		if(polynomial_vars.length == 1)
+		{
+			return new Polynomial();
+		}
+
+		double[] der = new double[polynomial_vars.length - 1];
+
+		for(int i = 1; i < der.length; i++)
+		{
+			der[i-1] = i * polynomial_vars[i];
+		}
+
+		Polynomial output = new Polynomial(der);
+
+
+		return output;
 	}
 
 	/*
@@ -101,7 +183,18 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+
+		Polynomial first_der = getFirstDerivation();
+		Polynomial second_der = first_der.getFirstDerivation();
+
+		double first_x = first_der.computePolynomial(x);
+		double second_x = second_der.computePolynomial(x);
+
+		if(first_x == 0 && second_x != 0)
+		{
+			return true;
+		}
+
 		return false;
 	}
 }
