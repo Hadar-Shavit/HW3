@@ -166,7 +166,7 @@ public class Polynomial {
 
 		double[] der = new double[polynomial_vars.length - 1];
 
-		for(int i = 1; i < der.length; i++)
+		for(int i = 1; i < polynomial_vars.length; i++)
 		{
 			der[i-1] = i * polynomial_vars[i];
 		}
