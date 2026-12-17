@@ -31,7 +31,7 @@ public class A {
 		return -10;
 	}
 
-	private static int getSecond() {
+	public static int getSecond() {
 		System.out.println("003");
 		return 1;
 	}
